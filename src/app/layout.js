@@ -43,8 +43,9 @@ export const metadata = {
     title: "Tharun Kumar A — Software Developer",
     description:
       "Selected work in full-stack development, AI tools, and workflow automation.",
+    images: [{ url: "/images/tharun.webp", width: 760, height: 760, alt: "Tharun Kumar A" }],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport = { themeColor: "#171313" };
 export default function RootLayout({ children }) {

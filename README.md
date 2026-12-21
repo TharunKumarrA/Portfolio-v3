@@ -4,7 +4,7 @@ Tharun Kumarr A’s portfolio, rebuilt with Next.js App Router, React, JavaScrip
 
 ## Run
 
-Use Node 22 or newer. Run `npm install` to generate the initial lockfile, then run `npm run dev`. Commit `package-lock.json` after the first successful installation; subsequent checkouts should use `npm ci`. Run `npm run check` before proposing a release. `npm run build` creates the production build and `npm start` serves it.
+Use Node 22 or newer. Run `npm ci`, then run `npm run dev`. Run `npm run check` before proposing a release. `npm run build` creates the production build and `npm start` serves it.
 
 ## Structure
 

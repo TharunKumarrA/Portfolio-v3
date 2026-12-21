@@ -25,6 +25,7 @@ export default async function ProjectPage({ params }) {
   const p = getProject(slug);
   if (!p) notFound();
   const study = p.caseStudy;
+  const hasDetailedCaseStudy = Boolean(p.proof || study.considerations.length > 0);
   const next =
     projects[
       (projects.findIndex((x) => x.slug === slug) + 1) % projects.length
@@ -74,37 +75,39 @@ export default async function ProjectPage({ params }) {
         </div>
       )}
       <div className="case-layout">
-        <aside className="case-aside">
+        {hasDetailedCaseStudy && <aside className="case-aside">
           <p className="case-nav-title">In this project</p>
           <nav aria-label="Case study sections">
             <a href="#context">The context</a>
             <a href="#responsibility">My responsibility</a>
             <a href="#implementation">The implementation</a>
             <a href="#outcome">The outcome</a>
-            {study.considerations.length > 0 && (
-              <a href="#considerations">Engineering considerations</a>
-            )}
+            {study.considerations.length > 0 && <a href="#considerations">Engineering considerations</a>}
           </nav>
-        </aside>
+        </aside>}
         <div className="case-body">
+          {!hasDetailedCaseStudy && <section aria-labelledby="project-overview">
+            <h2 id="project-overview">Project overview</h2>
+            <p>This archive entry records my role, the technology used, and the available public evidence. It is not presented as a full case study.</p>
+          </section>}
           <section id="context">
             <h2>The context</h2>
             <p>{study.situation}</p>
           </section>
-          <section id="responsibility">
+          {hasDetailedCaseStudy && <section id="responsibility">
             <h2>My responsibility</h2>
             <p>{study.task}</p>
-          </section>
-          <section id="implementation">
+          </section>}
+          {hasDetailedCaseStudy && <section id="implementation">
             <h2>The implementation</h2>
             <ul>
               {study.actions.map((a) => (
                 <li key={a}>{a}</li>
               ))}
             </ul>
-          </section>
+          </section>}
           <section id="outcome">
-            <h2>The outcome</h2>
+            <h2>{hasDetailedCaseStudy ? "The outcome" : "Available evidence"}</h2>
             <p>{study.result}</p>
             <div className="case-actions">
               {p.links.repository && (
@@ -128,7 +131,7 @@ export default async function ProjectPage({ params }) {
               )}
             </div>
           </section>
-          {study.considerations.length > 0 && (
+          {hasDetailedCaseStudy && study.considerations.length > 0 && (
             <section id="considerations">
               <h2>Engineering considerations</h2>
               <ul>

@@ -36,9 +36,10 @@ export default async function Home() {
           <br />
           <span className="accent">And sometimes I write.</span>
         </p>
-        <p className="muted">Web applications, automation tools, and notes from the journey.<br />Currently an Analyst at Goldman Sachs.</p>
+        <p className="muted">Full-stack applications, workflow automation, and thoughtful interfaces.<br />Currently an Analyst at Goldman Sachs; open to conversations about software engineering.</p>
         <div className="intro-links">
           <Link className="text-link hero-work-cta" href="/projects">See selected work</Link>
+          <Link className="text-link" href="/resume">View résumé</Link>
           <Link className="text-link" href="/about">More about me ↗</Link>
         </div>
       </section>
