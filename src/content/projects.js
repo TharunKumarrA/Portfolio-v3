@@ -299,13 +299,31 @@ export const projects = [
       live: "https://tharunkumarra.vercel.app/"
     },
     caseStudy: {
-      situation: "The previous version of this portfolio: a study in typography, grids, and motion built with Next.js.",
-      task: "Build the application as a personal project project.",
-      actions: [
-        "The previous version of this portfolio: a study in typography, grids, and motion built with Next.js."
+      situation: "My portfolio had to serve two reading speeds. Someone visiting the home page might scan a few highlights, while a technical reader might want to compare stacks and responsibilities across several projects.",
+      task: "I designed and developed the second version in Next.js, using Tailwind for responsive layout and Framer Motion for transitions.",
+      flow: [
+        "Home page",
+        "Featured work",
+        "Project collection",
+        "Project details"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Turn projects into structured content",
+          body: "I defined entries with a name, number, tags and technology stack and passed the records into a project card container. The same presentation could accommodate a team festival project and an individual application without writing a new layout for each one.",
+          source: "https://github.com/TharunKumarrA/Portfolio-v2/commit/bf8b6af65da53b590dcac5aaafc2d70450f50306"
+        },
+        {
+          title: "Reconsider the full-height introduction",
+          body: "A hero sized to the viewport can push featured work into an awkward position on smaller devices. I restricted the full-screen height to larger layouts and adjusted spacing around featured projects by breakpoint. This let me tune the transition between the introduction and the work.",
+          source: "https://github.com/TharunKumarrA/Portfolio-v2/commit/a0940843ad792716242a9d8850f077e8af32b31a"
+        }
+      ],
+      result: "The site gave visitors a curated home page and a larger collection to explore. Its structured project records informed how I approached the next version.",
+      lesson: "A consistent card makes projects easy to compare, but a list of technologies leaves the most interesting question unanswered. What did I actually decide to build?",
+      considerations: [
+        "Keep each project in one canonical record and give it a dedicated page with examples of the engineering decisions behind it."
+      ]
     }
   },
   {
@@ -487,13 +505,36 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Library-Mgmt-V2"
     },
     caseStudy: {
-      situation: "A multi-user e-book application with a Vue frontend, search, administrator workflows, and caching.",
-      task: "Build the application as a full-stack coursework project.",
-      actions: [
-        "A multi-user e-book application with a Vue frontend, search, administrator workflows, and caching."
+      situation: "A library search is often repetitive. A reader tries a title, checks the results and returns to the same query. The second version of my library project also had to handle the actual book files behind those results.",
+      task: "I built a Vue client backed by Flask and SQLite. I worked on file uploads, reader access, search caching and the lifecycle of a book after an administrator removes it.",
+      flow: [
+        "Search parameters",
+        "Cache lookup",
+        "Catalogue results",
+        "Book file"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Connect a catalogue record to a file",
+          body: "I configured an uploads folder relative to the Flask application and created it when absent. The upload and reading paths then shared a location. This introduced a second resource to manage alongside every database row.",
+          source: "https://github.com/TharunKumarrA/Library-Mgmt-V2/commit/08604802a81efb1416b8435f5980f4fa15e3ba66"
+        },
+        {
+          title: "Delete both parts of a book",
+          body: "Removing a row could leave the ebook on disk. I changed the handler to check the ID and retrieve the title before deleting the record, while it still had enough information to derive the filename. It could then remove the corresponding file.",
+          source: "https://github.com/TharunKumarrA/Library-Mgmt-V2/commit/eb5573bcf59aa6d48a9645b36ac0d4017cba564f"
+        },
+        {
+          title: "Distinguish searches in the cache",
+          body: "I added a 60-second cache to the search endpoint with query strings included in the key. Two different searches need different entries. The short lifetime limits how long stale catalogue results can persist after an edit, at the cost of more frequent refreshes.",
+          source: "https://github.com/TharunKumarrA/Library-Mgmt-V2/commit/3170b7e45f26ae07a6c447c88ee02df910153c83"
+        }
+      ],
+      result: "The second version connected catalogue search to upload, borrowing and reading workflows. Repeated requests could reuse a cached response within its lifetime.",
+      lesson: "A book now existed in the database, on disk and in cached results. Deleting it made the cost of keeping those representations consistent particularly clear.",
+      considerations: [
+        "Invalidate affected searches on edits and test recovery when a database change succeeds but file removal fails."
+      ]
     }
   },
   {
@@ -519,13 +560,31 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Library-Mgmt-System"
     },
     caseStudy: {
-      situation: "A Flask and Jinja application for managing books, sections, and reader requests.",
-      task: "Build the application as a backend coursework project.",
-      actions: [
-        "A Flask and Jinja application for managing books, sections, and reader requests."
+      situation: "In a shared library, finding a book and obtaining permission to read it are separate steps. A librarian needs to know whether a request is pending, issued or withdrawn.",
+      task: "I built the original library application with Flask, Jinja and SQLite. I worked on catalogue search and the operations readers and administrators use to manage loans.",
+      flow: [
+        "Catalogue search",
+        "Reader request",
+        "Issue",
+        "Revoke"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Let readers start with partial information",
+          body: "A reader might remember the beginning of a title or an author’s name. I built search patterns for title, author and section using a trailing wildcard. Prefix matching makes the interaction predictable, although typing a word from the middle of a title can miss a relevant book.",
+          source: "https://github.com/TharunKumarrA/Library-Mgmt-System/commit/704a3375c642a443ff58c23403a70b9f716dcb5b"
+        },
+        {
+          title: "Model the loan separately from the book",
+          body: "Issuing a book updates the borrowing record. Revocation identifies the reader and book together. This distinction lets an administrator change one reader’s access while keeping the title available in the catalogue for everyone else.",
+          source: "https://github.com/TharunKumarrA/Library-Mgmt-System/commit/556e435d115cfe0d804c37fc67a84b2910895762"
+        }
+      ],
+      result: "The application connected search, reader requests and librarian decisions in one server-rendered workflow. It became the starting point for my Vue-based second version.",
+      lesson: "Writing the issue and revoke handlers helped me separate catalogue data from the relationship between a reader and a book.",
+      considerations: [
+        "Test repeated issue requests and attempts to revoke a loan that has already ended. Give each state a descriptive name in the data model."
+      ]
     }
   },
   {
@@ -551,13 +610,31 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/FC-TeamForge"
     },
     caseStudy: {
-      situation: "A team-selection application using player positions and statistics to help organize football matches.",
-      task: "Build the application as a algorithm & application project.",
-      actions: [
-        "A team-selection application using player positions and statistics to help organize football matches."
+      situation: "A football formation might need two centre-backs even when only one available player lists that exact role. Filling slots in arrival order can waste the only specialist available for a later position.",
+      task: "I worked on the Vue player-entry experience and implemented the formation assignment algorithm. I wanted the selection rules to be easy for a match organizer to explain.",
+      flow: [
+        "Available players",
+        "Exact positions",
+        "Related roles",
+        "Remaining slots"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Reserve specialists before filling gaps",
+          body: "I copied the list of available players and open slots. The first pass looks for exact positions across the whole formation. The second accepts players from the same category, such as another defender for an open centre-back slot. Each match removes one player and one slot from consideration. A final pass handles remaining gaps.",
+          source: "https://github.com/TharunKumarrA/FC-TeamForge/commit/52f2ae826ee953160d9930af3d61da1c8e066506"
+        },
+        {
+          title: "Fit player entry onto a phone",
+          body: "I revised the mobile layout of the add-player controls, adjusting their dimensions, spacing and alignment. That part of the interface matters to the algorithm because the roster and preferred positions entered before a game determine which exact matches are possible.",
+          source: "https://github.com/TharunKumarrA/FC-TeamForge/commit/95d1a747193bb00970f7857ab171f1b38e675d2c"
+        }
+      ],
+      result: "The application produces a proposed lineup using explicit priorities. When multiple players qualify for a position, the first eligible player can win the slot.",
+      lesson: "The algorithm is easy to trace, but its result depends on input order. A plausible lineup does not establish that two teams are evenly matched.",
+      considerations: [
+        "Compare results across shuffled rosters. Flag out-of-position assignments and allow an organizer to override them."
+      ]
     }
   },
   {
@@ -631,13 +708,36 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Union-Budget-Explorer"
     },
     caseStudy: {
-      situation: "A database course project for storing, querying, and analyzing non-tax revenue records.",
-      task: "Contribute to the project through team contributor work.",
-      actions: [
-        "A database course project for storing, querying, and analyzing non-tax revenue records."
+      situation: "A budget table can tell a reader how much a particular entry contributes. To understand the distribution of non-tax revenue, the reader also needs to see how entries from the same source add up.",
+      task: "For our database course project I worked on the Vue interface, including search and grouped charts. I also contributed to the data-entry flow backed by Node.js and PostgreSQL.",
+      flow: [
+        "Revenue records",
+        "Source grouping",
+        "Amount totals",
+        "Distribution chart"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Keep the underlying rows searchable",
+          body: "I bound the search input to a Vue value and used the input event to trigger sector search. Clearing the field fetches the original records again, so readers can return to the full table after looking up a sector.",
+          source: "https://github.com/TharunKumarrA/Union-Budget-Explorer/commit/446828c2651ee8dcfe5df67115299bcbbc238352"
+        },
+        {
+          title: "Aggregate before plotting",
+          body: "A revenue source can appear in several rows. I used a reduction keyed by source name to add the amounts before plotting the distribution in crores. A chart with one value per source answers a different question from a chart with one bar per record.",
+          source: "https://github.com/TharunKumarrA/Union-Budget-Explorer/commit/fc33a7c8503c24196a8f95e17d205831bcc41e7f"
+        },
+        {
+          title: "Connect entries to a fiscal year",
+          body: "I contributed to the expense form and the allocation query. The insert carries an allocation ID, scheme ID, fiscal year and amount as separate parameters. Keeping the fiscal year explicit makes it possible to distinguish allocations to a scheme over time.",
+          source: "https://github.com/TharunKumarrA/Union-Budget-Explorer/commit/0ee632960eb28def59a87b2c7e02e249d7bc3404"
+        }
+      ],
+      result: "The project gave readers a searchable record view and a grouped view of revenue sources, with separate work on how budget allocations enter the database.",
+      lesson: "I learned to specify exactly what a bar represents before building a chart. Grouping by label is convenient but relies on consistent spelling in every row.",
+      considerations: [
+        "Group by stable source IDs and reconcile chart totals with a database sum for the same fiscal year and filters."
+      ]
     }
   }
 ];
