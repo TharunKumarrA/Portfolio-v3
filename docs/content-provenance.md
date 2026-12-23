@@ -22,7 +22,7 @@ LogicFlo, Anokha 2024, ASCII, and legacy project descriptions come from v2 where
 
 ## Publication choices
 
-Removed unverified percentage gains and absolute balance/performance claims. The Pragati AI-provider conflict remains unresolved, so v3 describes chatbot integration without naming a provider. Preserve the existing April 2025 résumé PDF with an explicit dated label. Its content predates the updated experience summary. The user should supply a newer PDF before removing that note.
+Removed unverified percentage gains and absolute balance/performance claims. The Pragati AI-provider conflict remains unresolved, so v3 describes chatbot integration without naming a provider. The 2026 PDF supersedes the April 2025 copy. Dates follow the professional history above. Project responsibilities were checked against author commits and the May 2026 résumé.
 
 GitHub’s supplied profile identifies the Molecule-Visualiser repository spelling; the canonical link was updated accordingly. Other outbound project links are retained from v2 and are not a guarantee that third-party demos remain maintained.
 
