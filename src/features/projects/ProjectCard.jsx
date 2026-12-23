@@ -35,7 +35,7 @@ export function ProjectCard({ project, index = 0, compact = false }) {
           <Link href={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
         {!compact && <p className="project-headline">{project.headline}</p>}
-        <p className="muted">{compact ? ({ sustain: "A Chrome extension that estimates the energy, carbon, and water impact of AI queries.", "pragati-2025": "An event platform with registration, payments, and a chatbot." }[project.slug] || project.summary) : project.summary}</p>
+        <p className="muted">{project.summary}</p>
         <p className="project-role">{project.role}</p>
         {!compact && <TagList items={project.technologies.slice(0, 4)} />}
         <Link href={`/projects/${project.slug}`} className="text-link">

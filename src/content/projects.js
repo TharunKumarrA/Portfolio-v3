@@ -167,8 +167,8 @@ export const projects = [
   {
     slug: "amritotsavam-2025",
     title: "Amritotsavam 2025",
-    headline: "A shared stage for a campus festival.",
-    summary: "A cultural festival website with registration workflows and an internal dashboard for organizers.",
+    headline: "A programme for the people on both sides of the stage",
+    summary: "Amritotsavam’s cultural festival website gave students a place to discover events and sign up, and organizers a dashboard to manage the programme.",
     role: "Lead developer",
     category: "Full-stack application",
     year: "2025",
@@ -187,25 +187,21 @@ export const projects = [
       live: "https://amritotsavam.cb.amrita.edu/"
     },
     caseStudy: {
-      situation: "A participant checking a festival schedule needs the venue and time at a glance. After paying, that same person needs to know whether the registration went through. Both tasks are easy to interrupt on a phone.",
+      situation: "A festival programme looks different depending on who’s holding it. A performer wants to know where to report and when to be there. The person running that event needs to know who has signed up. We built the public site and the internal dashboard around those two views of the same event.",
       sections: [
         {
-          title: "Design for long venue names",
-          body: "Date, venue and time shared one row with icons. A long name could push the time out of view. I regrouped each label with its icon and changed how the row wraps so that narrow screens could accommodate real event details."
+          title: "Before the performance",
+          body: "For a student browsing the programme, the first question might be which events look interesting. Once they have chosen one, practical details take over. The rules determine whether they can enter. The time and venue determine whether they can fit it into their day.\nWe treated the event card as something someone might consult repeatedly on a phone. Keeping time, venue and date legible mattered as much on the morning of the festival as it did when registration opened."
         },
         {
-          title: "Return to the right transaction",
-          body: "Several registration paths built their own verification links. I corrected the destination in each path and included the transaction ID returned by the service. The verification page could then look up the specific attempt when a participant returned from payment."
-        },
-        {
-          title: "Keep the HTTP status",
-          body: "A parsed JSON body alone left callers guessing how a request ended. I changed the shared helper to retain status codes on successful and failed responses and provide a fallback for unexpected errors. The notifications screen could use that same response format."
+          title: "Behind the programme",
+          body: "The internal dashboard gave organizers a place to manage events and signups. A registration involving payment also needed a way back from the payment provider. The verification screen connected a returning student to their transaction, giving them a specific registration to check."
         }
       ],
-      task: "I led development of the festival site and worked on event cards, shared request handling and payment verification.",
-      result: "Participants could move from a schedule entry to a transaction-specific verification page. Organizers also had an internal dashboard for festival operations.",
-      lesson: "I learned to follow a payment all the way back from the provider. A redirect tells us where the browser landed. Settlement still needs verification.",
-      next: "Build verification URLs in one place and test delayed confirmations, repeated callbacks and reopened links."
+      task: "I led development of the cultural festival website and built the internal dashboard. My work spanned the public registration journey, the way schedules appeared on smaller screens and the handoff between payment and verification.\nWorking on both views helped me spot where an organizer’s shorthand could leave a participant unsure what to do next.",
+      result: "The festival team had a place to manage its programme and entries. Students could use the public site to find an event, review the rules, sign up and return for the details they needed on the day.",
+      lesson: "The event page had a second life after registration. Information that felt secondary while browsing became the first thing someone looked for on their way to a venue.",
+      next: "I’d give participants a personal day-of schedule with prominent venue changes and a direct route back to registration status."
     }
   },
   {
@@ -251,8 +247,8 @@ export const projects = [
   {
     slug: "mediclined",
     title: "Mediclined",
-    headline: "Connecting campus healthcare workflows.",
-    summary: "A hackathon prototype exploring doctor availability, pharmacy workflows, and medical records in a university setting.",
+    headline: "Following a student through the campus clinic",
+    summary: "Mediclined was a hackathon prototype exploring how students, reception staff, doctors and pharmacists could coordinate a campus clinic visit.",
     role: "Team contributor",
     category: "Hackathon prototype",
     year: "2024",
@@ -272,28 +268,28 @@ export const projects = [
       repository: "https://github.com/Project-Mediclined"
     },
     caseStudy: {
-      situation: "Our university healthcare hackathon prototype brought reception and pharmacy tasks together. A receptionist needed to manage a queue while pharmacy staff needed to distinguish medicines with similar names and different strengths.",
+      situation: "For a student feeling unwell, a simple question like whether a doctor is available can determine whether they make the trip to the clinic. Once there, the same visit passes through several people. Our team wanted to understand which details each person needed to carry it forward.",
       sections: [
         {
-          title: "Separate typing from selection",
-          body: "I built an autocomplete component that requests strengths and forms alongside medicine names. It holds the query and results locally, passes a selection to its parent through a callback and clears the search for the next item. This keeps a partial name from becoming a cart entry."
+          title: "One visit, several perspectives",
+          body: "We sketched a journey that began with checking availability and joining a waiting queue. Reception staff needed a view of who was waiting. A doctor needed the patient’s clinical context and a way to write a prescription. The pharmacy needed to know exactly what had been prescribed.\nWe explored separate workspaces for these roles, including health records and medical leave forms. Each screen had a different audience, even when it referred to the same student."
         },
         {
-          title: "Identify the right queue entry",
-          body: "The patient card and the removal handler disagreed on how to identify a queue entry. I changed the callback to pass the email used by the prototype and kept a confirmation before removal. I also separated the form errors so editing a roll number cleared the relevant message."
+          title: "Why a medicine name is only a start",
+          body: "A medicine can be available in several strengths and forms. A search box that returns a familiar name can still leave a pharmacist with a decision to make. The prototype used the RxTerms service to bring the available options into the selection process so that a specific item could be chosen for the cart."
         }
       ],
-      task: "I contributed to the Next.js frontend, working on medicine search, cart selection and the reception queue.",
-      result: "We demonstrated a medicine search and selection flow alongside a reception queue that was still under development.",
-      lesson: "I learned how easily two components can agree on an action and disagree on the record it applies to. That distinction matters particularly in a clinical setting.",
-      next: "Use opaque visit IDs, remove patient data from logs and test access controls with synthetic records before any real deployment."
+      task: "I worked on the Next.js frontend for reception and pharmacy. I built the medicine search and selection interaction and contributed to the waiting queue and forms. The shared challenge was making it clear which patient or medicine an action would affect before someone committed to it.",
+      result: "We built a prototype of connected clinic workflows, including medicine selection and parts of the reception queue. It was an exploration of how the roles could work together. Clinical deployment and validation were outside the hackathon.",
+      lesson: "The most important design question I took away was what each person actually needs to see. The pharmacy and reception desk can coordinate a visit without sharing every detail of a patient’s history.",
+      next: "Before a real pilot, I’d map access with clinic staff, test the handoffs using synthetic records and review privacy, audit trails and failure recovery with the people responsible for patient safety."
     }
   },
   {
     slug: "anokha-2024",
     title: "Anokha 2024",
-    headline: "A home for a university tech fest.",
-    summary: "An event-registration website built collaboratively for Amrita’s national technical festival.",
+    headline: "From a festival wish list to a confirmed place",
+    summary: "Anokha 2024 helped visitors discover Amrita’s technical festival, shortlist workshops and competitions, and manage their registrations.",
     role: "Frontend developer",
     category: "Event platform",
     year: "2024",
@@ -311,21 +307,21 @@ export const projects = [
       repository: "https://github.com/anokha-24/anokha_web"
     },
     caseStudy: {
-      situation: "A festival registration button can start several journeys. An individual may be ready to pay while a group still needs to supply member details. The interface has to explain what the next click will do.",
+      situation: "A student can be interested in several workshops before they know which ones fit their schedule or whether their friends want to form a team. The festival site needed to leave room for that period of indecision.",
       sections: [
         {
-          title: "Follow the group path separately",
-          body: "I updated the event flow to account for the group flag and worked on the Lumiere page. In the payment path the interface asks the participant to confirm before requesting the PayU form. This gives someone a chance to review their details before leaving the festival site."
+          title: "A place to come back to",
+          body: "The home page introduced the festival and campus. From there, visitors could explore events and workshops and save interesting ones as favourites. That shortlist gave them something concrete to come back to after checking dates or speaking to friends.\nThe profile served a different purpose. It showed what someone had actually registered for, alongside their personal details. Keeping those views separate made it possible to browse enthusiastically without losing track of commitments."
         },
         {
-          title: "Explain the redirect",
-          body: "I introduced a dialog explaining that payment continues on another site. The same change revisited a member-role check that only accepted letters and spaces. A role containing punctuation is a good example of meaningful input that could fail that rule."
+          title: "Entering as a team",
+          body: "A workshop might only need the attendee’s own details. A group event could involve a team name, several people and their roles. The person completing the form was making a decision on behalf of everyone else.\nBefore moving to the payment gateway, the site explained the handoff and gave participants a chance to stop. Afterwards, a transactions view offered a place to check payment activity."
         }
       ],
-      task: "I worked on the Next.js frontend for Anokha 2024, including group registration, member validation and the handoff to PayU.",
-      result: "Participants gained an explicit decision before leaving for payment. The registration flow could distinguish group entries from individual ones.",
-      lesson: "Working on the handoff showed me when a confirmation earns its place. Here it tells people that the next screen belongs to a different service.",
-      next: "Test cancellation and retry for individual and team entries, including whether the intended event is preserved on return."
+      task: "I contributed to the participant-facing frontend, particularly the group entry and payment experience. I worked on how the interface collected team details, how it handled different event types and the moment someone chose to leave the festival site for payment. I also contributed to the Lumiere event experience.",
+      result: "The team delivered a festival site that visitors could use across multiple visits, from their first shortlist through registration and checking their profile.",
+      lesson: "I took a lesson from this edition into Anokha ’26. People remember the festival as one experience even when different developers build its pages. The transitions between them deserve as much attention as the pages themselves.",
+      next: "I’d make it easier for a team captain to review a complete entry with teammates before proceeding to payment."
     }
   },
   {
@@ -456,8 +452,8 @@ export const projects = [
   {
     slug: "fc-team-forge",
     title: "FC Team Forge",
-    headline: "Less organizing. More football.",
-    summary: "A team-selection application using player positions and statistics to help organize football matches.",
+    headline: "Who’s playing where?",
+    summary: "FC Team Forge helps a group of football players turn a list of available friends into teams, formations and substitutes for a match.",
     role: "Developer",
     category: "Algorithm & application",
     year: "2024",
@@ -476,21 +472,21 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/FC-TeamForge"
     },
     caseStudy: {
-      situation: "A football formation might need two centre-backs even when only one available player lists that exact role. Filling slots in arrival order can waste the only specialist available for a later position.",
+      situation: "A group chat can tell you who’s free for football. It rarely tells you how to split the players when both regular goalkeepers are on the same side or everyone wants to play up front. We wanted to give the organizer a starting lineup the group could discuss.",
       sections: [
         {
-          title: "Reserve specialists before filling gaps",
-          body: "I copied the list of available players and open slots. The first pass looks for exact positions across the whole formation. The second accepts players from the same category, such as another defender for an open centre-back slot. Each match removes one player and one slot from consideration. A final pass handles remaining gaps."
+          title: "Start with the people who turned up",
+          body: "The player database keeps familiar names, preferred positions and playing statistics available between games. For a particular match, the organizer can choose who is available, select a formation and account for substitutes.\nThat puts a practical constraint on the team generator. A formation describes the positions a side needs. The players who turn up determine how closely either side can match it."
         },
         {
-          title: "Fit player entry onto a phone",
-          body: "I revised the mobile layout of the add-player controls, adjusting their dimensions, spacing and alignment. That part of the interface matters to the algorithm because the roster and preferred positions entered before a game determine which exact matches are possible."
+          title: "When the formation meets the roster",
+          body: "Suppose a team needs two centre-backs but only one player has listed that position. The selection logic gives specialists their preferred roles first, then considers another defender for the open place. Players left without a close match can fill remaining gaps.\nThe ordering matters. Assigning the first versatile player too early can leave a harder position empty. It also means that two plausible lineups can emerge from the same roster."
         }
       ],
-      task: "I worked on the Vue player-entry experience and implemented the formation assignment algorithm. I wanted the selection rules to be easy for a match organizer to explain.",
-      result: "The application produces a proposed lineup using explicit priorities. When multiple players qualify for a position, the first eligible player can win the slot.",
-      lesson: "The algorithm is easy to trace, but its result depends on input order. A plausible lineup does not establish that two teams are evenly matched.",
-      next: "Compare results across shuffled rosters. Flag out-of-position assignments and allow an organizer to override them."
+      task: "I worked on the Vue player-entry interface and wrote the position assignment algorithm. I wanted the organizer to be able to explain a choice in football terms, including when somebody was being asked to play outside their preferred role.",
+      result: "The application produces a proposed team arrangement from a roster and formation. It gives players a concrete lineup to adjust before kickoff while leaving the final judgment about fairness with the group.",
+      lesson: "A team can have every position covered and still be badly matched against its opponent. Position coverage and competitive balance need different ways of assessing them.",
+      next: "I’d show the trade-offs behind a proposed swap and let captains lock in a few positions before generating the rest of the lineup."
     }
   },
   {
