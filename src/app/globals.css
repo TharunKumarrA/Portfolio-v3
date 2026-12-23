@@ -1442,3 +1442,10 @@ a:hover { color: var(--accent); }
   .hero-font-switch__regular { display: none; }
   .hero-font-switch__pixel { opacity: 1; }
 }
+
+.case-body p + p { margin-top: 1rem; }
+.case-body #responsibility {
+  border-left: 2px solid var(--accent);
+  padding-left: clamp(1rem, 3vw, 2rem);
+}
+.case-aside a:hover, .case-aside a:focus-visible { color: var(--accent); }

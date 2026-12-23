@@ -38,3 +38,13 @@ test("route metadata preserves a meaningful title and description", () => {
   assert.equal(m.title, "Work");
   assert.equal(m.description, "Selected projects");
 });
+test("case studies cover the project, personal contribution and reflection", () => {
+  for (const { slug, caseStudy: study } of projects) {
+    assert.ok(study.sections.length >= 2, slug);
+    assert.equal(new Set(study.sections.map(s => s.title)).size, study.sections.length);
+    for (const { title, body } of study.sections) assert.ok(title.trim() && body.trim(), slug);
+    for (const key of ["situation", "task", "result", "lesson", "next"]) {
+      assert.ok(study[key]?.trim(), slug);
+    }
+  }
+});

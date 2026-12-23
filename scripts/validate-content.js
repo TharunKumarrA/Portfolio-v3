@@ -35,7 +35,7 @@ for (const p of projects) {
   }
   for (const key of ["situation", "task", "result"])
     if (!p.caseStudy[key]?.trim()) errors.push(`${p.slug}: missing ${key}`);
-  if (!p.caseStudy.actions.length) errors.push(`${p.slug}: no implementation`);
+  if (p.caseStudy.sections.length < 2) errors.push(`${p.slug}: missing project narrative`);
 }
 const ids = new Set();
 for (const e of experiences) {

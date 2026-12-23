@@ -11,10 +11,9 @@ export default function Resume() {
       <h1>Résumé</h1>
       <p className="lead">{profile.current}</p>
       <div className="resume-actions">
-        <a className="text-link" href="/resume.pdf" download="Tharun-Kumar-A-Resume.pdf">Download PDF ↓</a>
+        <a className="text-link" href="/resume.pdf" download="Tharun-Kumarr-A-Resume.pdf">Download PDF ↓</a>
         <a className="text-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
       </div>
-      <p className="resume-note">PDF edition: April 2025. Current experience is listed below.</p>
     </header>
     <section aria-labelledby="resume-work">
       <h2 id="resume-work">Experience</h2>

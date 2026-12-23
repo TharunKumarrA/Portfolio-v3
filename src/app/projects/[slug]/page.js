@@ -7,9 +7,7 @@ import { TagList } from "@/components/ui/TagList";
 import { projects } from "@/content/projects";
 import { getProject } from "@/features/projects/selectors";
 import { pageMetadata } from "@/lib/site";
-
 export const dynamicParams = false;
-
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
@@ -25,7 +23,6 @@ export default async function ProjectPage({ params }) {
   const p = getProject(slug);
   if (!p) notFound();
   const study = p.caseStudy;
-  const hasDetailedCaseStudy = Boolean(p.proof || study.considerations.length > 0);
   const next =
     projects[
       (projects.findIndex((x) => x.slug === slug) + 1) % projects.length
@@ -75,40 +72,41 @@ export default async function ProjectPage({ params }) {
         </div>
       )}
       <div className="case-layout">
-        {hasDetailedCaseStudy && <aside className="case-aside">
+        <aside className="case-aside">
           <p className="case-nav-title">In this project</p>
           <nav aria-label="Case study sections">
-            <a href="#context">The context</a>
-            <a href="#responsibility">My responsibility</a>
-            <a href="#implementation">The implementation</a>
+            <a href="#context">The project</a>
+            {study.sections.map(({ title }, index) => (
+              <a key={title} href={`#chapter-${index + 1}`}>{title}</a>
+            ))}
+            <a href="#responsibility">My contribution</a>
             <a href="#outcome">The outcome</a>
-            {study.considerations.length > 0 && <a href="#considerations">Engineering considerations</a>}
+            <a href="#reflection">Looking back</a>
           </nav>
-        </aside>}
+        </aside>
         <div className="case-body">
-          {!hasDetailedCaseStudy && <section aria-labelledby="project-overview">
-            <h2 id="project-overview">Project overview</h2>
-            <p>This archive entry records my role, the technology used, and the available public evidence. It is not presented as a full case study.</p>
-          </section>}
           <section id="context">
-            <h2>The context</h2>
+            <h2>{p.headline}</h2>
             <p>{study.situation}</p>
           </section>
-          {hasDetailedCaseStudy && <section id="responsibility">
-            <h2>My responsibility</h2>
-            <p>{study.task}</p>
-          </section>}
-          {hasDetailedCaseStudy && <section id="implementation">
-            <h2>The implementation</h2>
-            <ul>
-              {study.actions.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </section>}
+          {study.sections.map(({ title, body }, index) => (
+            <section key={title} id={`chapter-${index + 1}`}>
+              <h2>{title}</h2>
+              {body.split("\n").map(text => <p key={text}>{text}</p>)}
+            </section>
+          ))}
+          <section id="responsibility">
+            <h2>My contribution</h2>
+            {study.task.split("\n").map(text => <p key={text}>{text}</p>)}
+          </section>
           <section id="outcome">
-            <h2>{hasDetailedCaseStudy ? "The outcome" : "Available evidence"}</h2>
+            <h2>The outcome</h2>
             <p>{study.result}</p>
+          </section>
+          <section id="reflection">
+            <h2>Looking back</h2>
+            <p>{study.lesson}</p>
+            <p>{study.next}</p>
             <div className="case-actions">
               {p.links.repository && (
                 <a
@@ -131,16 +129,6 @@ export default async function ProjectPage({ params }) {
               )}
             </div>
           </section>
-          {hasDetailedCaseStudy && study.considerations.length > 0 && (
-            <section id="considerations">
-              <h2>Engineering considerations</h2>
-              <ul>
-                {study.considerations.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       </div>
       <div className="case-next">

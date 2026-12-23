@@ -6,8 +6,8 @@ import { MinecraftAccent } from "@/components/ui/MinecraftAccent";
 import { profile } from "@/content/profile";
 
 const projectDescriptions = {
-  sustain: "AI resource-use estimates for sustainable software decisions",
-  "pragati-2025": "Event registration and payments for Pragati ’25",
+  sustain: "Exploring the environmental footprint of AI conversations",
+  "pragati-2025": "A scroll through the people and competitions of Pragati ’25",
   "molecule-visualizer": "Interactive 3D molecular geometry for learning",
 };
 const writingSlugs = [

@@ -57,8 +57,10 @@ export const experiences = [
     endDate: null,
     category: "leadership",
     summary:
-      "Led development of a tech festival platform with registrations, payments, administrative tools, and support applications.",
-    contributions: [],
+      "Led festival platform development across registration, payments, administration and support.",
+    contributions: [
+      "Established shared frontend patterns through reusable components and working examples for contributors.",
+    ],
   },
   {
     id: "amritotsavam",
@@ -82,7 +84,7 @@ export const experiences = [
     summary:
       "Progressed from frontend development to leading the frontend and coordinating a 14-member team.",
     contributions: [
-      "Built responsive festival interfaces with Next.js and Tailwind CSS.",
+      "Shaped the homepage story through photography, responsive layouts and scroll animations.",
       "Worked on payment integration and chatbot functionality.",
     ],
   },
