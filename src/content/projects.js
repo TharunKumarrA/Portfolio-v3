@@ -207,8 +207,8 @@ export const projects = [
   {
     slug: "portfolio-v2",
     title: "Portfolio v2",
-    headline: "An exploration of digital identity.",
-    summary: "The previous version of this portfolio: a study in typography, grids, and motion built with Next.js.",
+    headline: "Designing a portfolio for two kinds of visits",
+    summary: "My second portfolio explored how typography, layout and motion could give a growing collection of work a personal voice.",
     role: "Designer & developer",
     category: "Personal project",
     year: "2025",
@@ -227,21 +227,21 @@ export const projects = [
       live: "https://tharunkumarra.vercel.app/"
     },
     caseStudy: {
-      situation: "My portfolio had to serve two reading speeds. Someone visiting the home page might scan a few highlights, while a technical reader might want to compare stacks and responsibilities across several projects.",
+      situation: "The people visiting my site had very different amounts of time. Someone following a résumé link might give the homepage a few seconds. A developer interested in a particular project might spend several minutes comparing it with another. I wanted both visits to feel worthwhile.",
       sections: [
         {
-          title: "Turn projects into structured content",
-          body: "I defined entries with a name, number, tags and technology stack and passed the records into a project card container. The same presentation could accommodate a team festival project and an individual application without writing a new layout for each one."
+          title: "The first impression",
+          body: "I spent about two months iterating on the design. The opening screen gave the introduction room to breathe, with typography and motion setting the pace before the featured projects came into view. The challenge was deciding how much of that introduction someone should have to scroll through on a smaller screen.\nI adjusted the spacing and height of the opening section by screen size so the transition into the work could feel natural on a phone as well as a desktop."
         },
         {
-          title: "Reconsider the full-height introduction",
-          body: "A hero sized to the viewport can push featured work into an awkward position on smaller devices. I restricted the full-screen height to larger layouts and adjusted spacing around featured projects by breakpoint. This let me tune the transition between the introduction and the work."
+          title: "The longer visit",
+          body: "The homepage offered a small selection. A separate projects page gave visitors a wider view of my work, with consistent names, tags and technology lists. The repeated structure made it easier to compare a university festival built with a team and an application I had built on my own."
         }
       ],
-      task: "I designed and developed the second version in Next.js, using Tailwind for responsive layout and Framer Motion for transitions.",
-      result: "The site gave visitors a curated home page and a larger collection to explore. Its structured project records informed how I approached the next version.",
-      lesson: "A consistent card makes projects easy to compare, but a list of technologies leaves the most interesting question unanswered. What did I actually decide to build?",
-      next: "Keep each project in one canonical record and give it a dedicated page with examples of the engineering decisions behind it."
+      task: "I designed and developed the site in Next.js, using Tailwind for the layout and Framer Motion for transitions. I organized projects as structured records and built reusable cards so I could keep adding work without redesigning the page each time.",
+      result: "The site gave me a personal home for my work and a structure that could grow with it. It also exposed a gap that shaped the next version of this portfolio.",
+      lesson: "A card could tell someone I used React. It was much harder for it to explain who the project was for, what my teammates and I tried, or why we settled on a particular design.",
+      next: "That became my starting point for the next portfolio. Keep the quick introduction, then give each project enough space to tell its own story."
     }
   },
   {
@@ -368,8 +368,8 @@ export const projects = [
   {
     slug: "library-management-v2",
     title: "Library Management V2",
-    headline: "A more usable digital library.",
-    summary: "A multi-user e-book application with a Vue frontend, search, administrator workflows, and caching.",
+    headline: "Taking a digital library from search to reading",
+    summary: "The second version of my library project connected a searchable catalogue to the ebook files, borrowing controls and reading experience behind it.",
     role: "Developer",
     category: "Full-stack coursework",
     year: "2024",
@@ -388,32 +388,28 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Library-Mgmt-V2"
     },
     caseStudy: {
-      situation: "A library search is often repetitive. A reader tries a title, checks the results and returns to the same query. The second version of my library project also had to handle the actual book files behind those results.",
+      situation: "In the first version, I concentrated on how a reader asks for a book and how a librarian approves the loan. For the second, I followed the reader one step further. What happens when they open their borrowed books and choose something to read?",
       sections: [
         {
-          title: "Connect a catalogue record to a file",
-          body: "I configured an uploads folder relative to the Flask application and created it when absent. The upload and reading paths then shared a location. This introduced a second resource to manage alongside every database row."
+          title: "A shelf that leads somewhere",
+          body: "Readers can search the collection, request a title and return to their borrowed books to open the file. A Vue interface handles the reader experience while Flask serves catalogue data and manages the book files.\nThe administrator now has two things to maintain for each title. The catalogue description helps people find it. The file is what they actually came for. Removing a title needs to account for both."
         },
         {
-          title: "Delete both parts of a book",
-          body: "Removing a row could leave the ebook on disk. I changed the handler to check the ID and retrieve the title before deleting the record, while it still had enough information to derive the filename. It could then remove the corresponding file."
-        },
-        {
-          title: "Distinguish searches in the cache",
-          body: "I added a 60-second cache to the search endpoint with query strings included in the key. Two different searches need different entries. The short lifetime limits how long stale catalogue results can persist after an edit, at the cost of more frequent refreshes."
+          title: "The cost of a faster search",
+          body: "Someone comparing several books may repeat the same search as they move between titles. I introduced short-lived caching so the application could reuse recent search results. Each set of search terms has its own entry.\nThat convenience creates a timing problem. A librarian can remove a book while a recent search still remembers it. From the reader’s perspective, the catalogue has just offered a book that cannot be opened."
         }
       ],
-      task: "I built a Vue client backed by Flask and SQLite. I worked on file uploads, reader access, search caching and the lifecycle of a book after an administrator removes it.",
-      result: "The second version connected catalogue search to upload, borrowing and reading workflows. Repeated requests could reuse a cached response within its lifetime.",
-      lesson: "A book now existed in the database, on disk and in cached results. Deleting it made the cost of keeping those representations consistent particularly clear.",
-      next: "Invalidate affected searches on edits and test recovery when a database change succeeds but file removal fails."
+      task: "I built the Vue and Flask application, connected uploads to the reading experience and worked on search and borrowing. I also revisited deletion so removing a book would account for its stored file. That work connected the administrator’s view of the collection to what a reader could actually reach.",
+      result: "The second version extended the original lending workflow into a digital shelf. A reader could follow a title from discovery to an open ebook, while an administrator could manage the underlying collection.",
+      lesson: "The two versions changed the way I think about a feature being complete. For a reader, the real finish line was the first readable page.",
+      next: "I’d make catalogue edits invalidate affected searches immediately and give librarians a way to identify a missing file before a reader encounters it."
     }
   },
   {
     slug: "library-management",
     title: "Library Management",
-    headline: "The foundations of a digital library.",
-    summary: "A Flask and Jinja application for managing books, sections, and reader requests.",
+    headline: "What happens between finding a book and borrowing it?",
+    summary: "My first digital library brought readers and librarians into a shared catalogue, with a request and approval process for borrowing ebooks.",
     role: "Developer",
     category: "Backend coursework",
     year: "2024",
@@ -432,21 +428,21 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Library-Mgmt-System"
     },
     caseStudy: {
-      situation: "In a shared library, finding a book and obtaining permission to read it are separate steps. A librarian needs to know whether a request is pending, issued or withdrawn.",
+      situation: "A book can appear on a library shelf long before a reader has permission to take it home. Building an online library for my IIT Madras coursework made me think about how much of that familiar exchange a website needs to explain.",
       sections: [
         {
-          title: "Let readers start with partial information",
-          body: "A reader might remember the beginning of a title or an author’s name. I built search patterns for title, author and section using a trailing wildcard. Prefix matching makes the interaction predictable, although typing a word from the middle of a title can miss a relevant book."
+          title: "The reader’s side",
+          body: "Sometimes a reader arrives with a title in mind. Other times they remember part of an author’s name or simply want to browse a section. I organized the catalogue around those starting points, with book details to help readers decide what to request.\nOnce a request is made, the reader has a different question. Can I open the book yet? The answer depends on a decision made elsewhere in the application."
         },
         {
-          title: "Model the loan separately from the book",
-          body: "Issuing a book updates the borrowing record. Revocation identifies the reader and book together. This distinction lets an administrator change one reader’s access while keeping the title available in the catalogue for everyone else."
+          title: "The librarian’s side",
+          body: "A librarian maintains the collection by organizing sections and updating book records. Lending introduces a separate responsibility. Issuing a book gives a particular reader access, and revoking that loan should leave the book available to everyone else.\nThat distinction shaped the data model. The library keeps one description of the book and records the relationships between that book and its readers separately."
         }
       ],
-      task: "I built the original library application with Flask, Jinja and SQLite. I worked on catalogue search and the operations readers and administrators use to manage loans.",
-      result: "The application connected search, reader requests and librarian decisions in one server-rendered workflow. It became the starting point for my Vue-based second version.",
-      lesson: "Writing the issue and revoke handlers helped me separate catalogue data from the relationship between a reader and a book.",
-      next: "Test repeated issue requests and attempts to revoke a loan that has already ended. Give each state a descriptive name in the data model."
+      task: "I designed and built the application with Flask, Jinja and SQLite. Working across the rendered pages and the database let me follow the same request from the reader’s search through the librarian’s decision and back to the reader.",
+      result: "The first version supported browsing, requests and loan management in a single application. It also gave me a concrete starting point for a second question. How would the experience change if the library also managed the files people read?",
+      lesson: "The most helpful design exercise was to describe a loan from both sides of the desk. That revealed which information belonged to the catalogue and which belonged to a particular reader.",
+      next: "I’d make the progress of a request easier to follow with a short history showing when it was submitted, approved and returned."
     }
   },
   {
@@ -531,8 +527,8 @@ export const projects = [
   {
     slug: "union-budget-explorer",
     title: "Union Budget Explorer",
-    headline: "Making revenue records explorable.",
-    summary: "A database course project for storing, querying, and analyzing non-tax revenue records.",
+    headline: "Where does the money come from, and where does it go?",
+    summary: "Union Budget Explorer turns India’s 2023–24 budget records into searchable tables and visual comparisons of revenue and expenditure.",
     role: "Team contributor",
     category: "Database coursework",
     year: "2024",
@@ -550,25 +546,21 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Union-Budget-Explorer"
     },
     caseStudy: {
-      situation: "A budget table can tell a reader how much a particular entry contributes. To understand the distribution of non-tax revenue, the reader also needs to see how entries from the same source add up.",
+      situation: "A budget contains answers at very different scales. Someone might want to compare the largest sources of non-tax revenue, then ask which entries explain a particular total. A chart alone makes the second question difficult. A table alone makes the first one slow.",
       sections: [
         {
-          title: "Keep the underlying rows searchable",
-          body: "I bound the search input to a Vue value and used the input event to trigger sector search. Clearing the field fetches the original records again, so readers can return to the full table after looking up a sector."
+          title: "Seeing the distribution",
+          body: "Our team organized the experience around an overview, non-tax revenue and expenditure. The overview establishes the scale of the budget. The more focused views give the reader room to compare sources of income and examine how money is allocated across sectors.\nFor non-tax revenue, the same source can appear in many records. Grouping those entries before plotting gives a reader one amount per source, expressed in crores. The resulting chart tells a different story from a ranking of individual transactions."
         },
         {
-          title: "Aggregate before plotting",
-          body: "A revenue source can appear in several rows. I used a reduction keyed by source name to add the amounts before plotting the distribution in crores. A chart with one value per source answers a different question from a chart with one bar per record."
-        },
-        {
-          title: "Connect entries to a fiscal year",
-          body: "I contributed to the expense form and the allocation query. The insert carries an allocation ID, scheme ID, fiscal year and amount as separate parameters. Keeping the fiscal year explicit makes it possible to distinguish allocations to a scheme over time."
+          title: "Going back to the records",
+          body: "Searchable tables make it possible to follow a question back to the data. A reader can look up a sector, inspect its entries and return to the broader distribution. On the data-entry side, each allocation needs to retain its connection to a scheme and fiscal year so that amounts keep their meaning."
         }
       ],
-      task: "For our database course project I worked on the Vue interface, including search and grouped charts. I also contributed to the data-entry flow backed by Node.js and PostgreSQL.",
-      result: "The project gave readers a searchable record view and a grouped view of revenue sources, with separate work on how budget allocations enter the database.",
-      lesson: "I learned to specify exactly what a bar represents before building a chart. Grouping by label is convenient but relies on consistent spelling in every row.",
-      next: "Group by stable source IDs and reconcile chart totals with a database sum for the same fiscal year and filters."
+      task: "I worked on the Vue pages for non-tax revenue and expenditure. I built the searchable table, grouped the data for the charts and contributed to the forms and queries that record allocations in PostgreSQL through the Node.js backend.",
+      result: "Our database course project became an interactive way to explore a fiscal year. Readers could use charts to find a question worth asking and tables to investigate the records behind it.",
+      lesson: "I learned to ask what a single bar represents before deciding how to draw it. Two ways of grouping the same data can lead a reader to very different conclusions.",
+      next: "I’d let readers select a chart segment to reveal the exact records behind it, with the total and units visible as they explore."
     }
   }
 ];
