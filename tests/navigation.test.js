@@ -4,7 +4,7 @@ import { navigation } from "../src/lib/site.js";
 
 test("navigation leads with portfolio proof before personal context", () => {
   assert.deepEqual(navigation.map(({ label }) => label), [
-    "Work", "Experience", "Writing", "Clippings", "About", "Résumé",
+    "Work", "Experience", "Writing", "About", "Résumé",
   ]);
   assert.equal(new Set(navigation.map(({ href }) => href)).size, navigation.length);
 });
