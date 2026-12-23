@@ -2,8 +2,8 @@ export const projects = [
   {
     slug: "sustain",
     title: "SustAIn",
-    headline: "Making the footprint of AI visible.",
-    summary: "A Chrome extension that estimates energy use, carbon emissions, and water consumption associated with AI queries.",
+    headline: "What does an AI conversation cost?",
+    summary: "SustAIn is a Chrome extension that puts estimates of energy use, carbon emissions and water consumption alongside the AI conversations that generate them.",
     role: "Co-developer",
     category: "AI & sustainability",
     year: "2025",
@@ -25,25 +25,25 @@ export const projects = [
       live: "https://chromewebstore.google.com/detail/sustain/bhjkhbmcamcpeebfobejnhnkghkfhegp?utm_source=item-share-cb"
     },
     caseStudy: {
-      situation: "What does a fraction of a gram of carbon dioxide mean to someone writing a prompt? We wanted people to see the estimated cost of a conversation while they were still in the browser, with enough context to make sense of the numbers.",
+      situation: "When a chatbot answers a question, you can see how long the reply took and decide whether it helped. Almost everything that went into producing that answer happens somewhere else. We wondered what it would take to make a little of that activity visible while someone was still in the conversation.",
       sections: [
         {
-          title: "Choose a comparison that fits the scale",
-          body: "A car journey makes a poor reference for a tiny emission estimate. I grouped everyday activities by metric and gave each a threshold and conversion factor. The formatter selects a comparison for the value, then divides by its factor. This keeps the conversion rules in one place while the same card can describe a short walk or a longer trip."
+          title: "From a prompt to an estimate",
+          body: "Two replies of similar length can involve different amounts of computation. Even the same amount of electricity can have a different carbon footprint depending on where and when it was generated. Those differences shaped the way we approached the problem.\nOur team used a lightweight classifier hosted on Vertex AI to categorize queries. The estimation service combined that information with assumptions about data centre efficiency and regional electricity data. The browser could then show a range of environmental indicators without asking a user to look up the infrastructure behind a chatbot."
         },
         {
-          title: "Combine two storage APIs",
-          body: "The popup could read localStorage immediately, but Chrome returned extension records through a callback. I wrapped both reads in one promise and summed the three metrics separately. Converting stored strings to numbers before addition prevented a pair of values like 2 and 3 from displaying as 23."
+          title: "Making a small number meaningful",
+          body: "An estimate expressed in fractions of a gram is difficult to picture. We kept the quantities visible and paired them with comparisons to familiar activities. The useful comparison changes with scale. A distance that makes sense for a month of activity might be almost imperceptible for a single reply.\nWe also gave people two perspectives on their usage. Opening the popup during a chat shows the current conversation. Switching to the summary brings together the conversations saved in that browser, giving a series of small estimates some context."
         },
         {
-          title: "Give totals their own view",
-          body: "I added a separate summary for saved conversations. Opening it requests the aggregate and shows the conversation count alongside the estimates. A user can check the current chat first, then explore their accumulated usage without adding another set of figures to every card."
+          title: "Where the numbers stop",
+          body: "The extension has no meter attached to the machine that served a particular prompt. The data centre location and electricity mix are estimates, and a familiar analogy can sound more precise than the underlying calculation. That tension is central to designing a tool like SustAIn."
         }
       ],
-      task: "I migrated the popup to React and built the comparisons and cumulative view. Our backend supplied estimates of energy use, carbon emissions and water consumption. The extension cannot measure the resources a data centre used for an individual prompt.",
-      result: "We released SustAIn on the Chrome Web Store. The popup gives users two ways to interpret an estimate, through a familiar activity and through their own history.",
-      lesson: "Building the totals view taught me to ask what each number includes. The original counter reads one store while the totals read two, so the figures can describe different sets of chats.",
-      next: "Merge records by conversation ID before calculating both totals and counts. Test a chat present in both stores, an empty history and malformed numbers. Show the assumptions and uncertainty behind each comparison."
+      task: "I worked on how people encounter and interpret the estimates. I migrated the popup to React, built the metric cards and developed the comparison logic that chooses a reference activity based on the quantity being shown.\nI also connected the conversation history to the cumulative view. The main design question was how to let someone explore their history without crowding the small window they opened to check one answer.",
+      result: "We released the extension on the Chrome Web Store. The wider project also included a reusable React component library for developers who wanted to bring the same environmental information into their own interfaces.",
+      lesson: "The feature I keep coming back to is the comparison. It makes a number easier to remember, which also makes it important to explain what went into it.",
+      next: "I’d let people open any estimate to see its assumptions and which conversations contributed to it. I’d also reconcile duplicate records across browser stores before calculating totals."
     }
   },
   {
@@ -91,8 +91,8 @@ export const projects = [
   {
     slug: "raga-classifier",
     title: "Raga Classifier",
-    headline: "Finding patterns in Indian classical music.",
-    summary: "An audio-classification application using a hybrid CNN-LSTM model to identify Indian classical ragas.",
+    headline: "Can a model recognize a raga?",
+    summary: "An audio classification project that lets listeners try a recording and explore how a CNN-LSTM model distinguishes Indian classical ragas.",
     role: "Project contributor",
     category: "Machine learning",
     year: "2025",
@@ -110,25 +110,21 @@ export const projects = [
       repository: "https://github.com/ananthakrishna7/dl-raga-classifier"
     },
     caseStudy: {
-      situation: "A predicted raga tells a listener what the model chose. It leaves two questions open. Which ragas does the classifier struggle with, and how well did training transfer to unseen examples?",
+      situation: "A raga has a character that emerges as a performance unfolds. A listener hears which notes a musician returns to, how a phrase rises or falls and what came before it. Our project explored how much of that identity an audio model could learn from recorded examples.",
       sections: [
         {
-          title: "Look beyond average accuracy",
-          body: "I worked on the home and metrics screens, including a table and a bar chart for category performance. The chart reveals differences between classes at a glance. The table lets a reader check exact values without estimating the height of a bar."
+          title: "Listening across time",
+          body: "We used a hybrid model to look at two scales of a recording. The convolutional part learns local patterns in the audio representation. The recurrent part considers how those patterns unfold in sequence. Together they produce a prediction among the ragas the model learned during training.\nThe application makes that experiment accessible from a browser. Someone can upload a recording and examine the prediction without needing to set up a training run or work through a notebook."
         },
         {
-          title: "Inspect the training run by epoch",
-          body: "I added interactive Plotly curves for training and validation history. If training accuracy rises while validation loss climbs, a reader can inspect where the curves diverge. I also summarized the change in validation loss over the final five epochs to show how the run ended."
-        },
-        {
-          title: "Separate training from inference",
-          body: "I expanded the instructions with commands for training, launching Streamlit and predicting a raga from a file. Someone with a trained model can try a recording without repeating the training run."
+          title: "Reading the results",
+          body: "A single correct prediction can be persuasive. To understand how much trust to place in it, a listener needs to see where the classifier struggles. The evaluation screens let readers compare individual classes and explore how training and validation performance changed over time.\nOne useful question is whether the model kept improving on its training examples after progress on validation recordings slowed. Seeing both curves makes that turning point easier to discuss."
         }
       ],
-      task: "I worked on the Streamlit application for our team’s CNN-LSTM audio classifier. I focused on making the evaluation results understandable to people who had never run the training code.",
-      result: "The application connects individual predictions with evidence about the classifier’s performance across categories and over time.",
-      lesson: "Learning curves can suggest overfitting. They leave open the question of how well the model handles a new artist or recording environment.",
-      next: "Evaluate recordings split by performer and display sample counts beside each raga’s score."
+      task: "I focused on the Streamlit experience around the team’s model. I worked on the home and metrics pages, built interactive learning curves and organized category results into charts and tables. I also wrote guidance for people who wanted to train the model or try an existing one.",
+      result: "The project brought prediction and evaluation into the same application. A listener could start with a recording, then inspect the evidence behind the classifier’s performance across the dataset.",
+      lesson: "What interested me most was the gap between recognizing a recording and recognizing a musical idea. The evaluation depends on which recordings the model has already encountered.",
+      next: "I’d hold out entire performers for evaluation and let listeners compare clips from commonly confused ragas alongside the predictions."
     }
   },
   {
@@ -335,8 +331,8 @@ export const projects = [
   {
     slug: "molecule-visualizer",
     title: "Molecule Visualizer",
-    headline: "Making molecular geometry tangible.",
-    summary: "An interactive application for constructing molecules, exploring bonds, and visualizing molecular geometry in 3D.",
+    headline: "From a formula to a structure you can explore",
+    summary: "Molecule Visualizer gives students a 3D workspace to build molecules, examine bonds and connect a chemical formula to its shape.",
     role: "Frontend & algorithm contributor",
     category: "Interactive visualization",
     year: "2024",
@@ -356,25 +352,21 @@ export const projects = [
       repository: "https://github.com/TharunKumarrA/Molecule-Visualiser"
     },
     caseStudy: {
-      situation: "A molecular formula tells a student which atoms are present. It leaves a harder question open. Which atoms connect to one another, and what happens to the 3D view when a bond changes?",
+      situation: "A formula tells you that methane contains one carbon atom and four hydrogen atoms. Draw it on paper and it is easy to imagine all five atoms lying flat. The interesting part starts when you can turn the structure around and see how those bonds extend into space.",
       sections: [
         {
-          title: "Build the molecule independently of the plot",
-          body: "I worked on constructing a molecule from atom nodes and bonds. The early implementation built a small example, drew it and identified central atoms. Keeping connectivity separate from drawing gave us a way to check the structure before investigating a misplaced point in the scene."
+          title: "Learning by building",
+          body: "We wanted the learner to participate in constructing the model. Starting with an empty scene, a student adds atoms and bonds, inspects the arrangement and changes the structure. Rotating the view can reveal a connection that was hidden behind another atom. Starting again makes it possible to compare two different arrangements.\nAlongside the model, the application brings in information about the compound and its properties. A student can move between a spatial question about shape and a chemical question about the substance they have built."
         },
         {
-          title: "Inspect one atom at a time",
-          body: "I added neighbour lookup for central atoms. In a small example with several hydrogens, the lookup exposes which atoms attach directly to the centre. This is useful when two points look close in a projection but have no bond between them."
-        },
-        {
-          title: "Reset the information panel with the scene",
-          body: "Clearing a molecule also invalidates its compound information. I adjusted the React state that controls whether details have been displayed. When a new formula exists without a response, the interface offers the lookup again instead of treating the previous result as current."
+          title: "What the picture cannot tell you",
+          body: "Two atoms can look adjacent from one angle even when there is no bond between them. We represented a molecule as a graph, with atoms as nodes and bonds as edges. This gives the application a way to ask which neighbours surround an atom regardless of the camera angle.\nThe graph also gives the team a way to explore rings and connected groups of atoms. The 3D plot translates the resulting geometry into something a learner can inspect. Keeping those representations distinct helps explain why changing the view leaves the chemistry alone."
         }
       ],
-      task: "I contributed to the graph model and the React interface, connecting molecule construction to a Plotly scene and a panel for compound information.",
-      result: "Students can construct a molecule, inspect its connections in 3D and start again with a different structure. The graph gives the editor and plot a common description of the molecule.",
-      lesson: "I learned to debug connectivity, coordinates and interface state separately. Each can produce a visually wrong result for a different reason.",
-      next: "Add reference structures with expected neighbours and bond angles, then test clearing the scene while a lookup is in flight."
+      task: "I contributed to both the graph algorithms and the React interface. I worked on building molecular structures and finding the neighbours of central atoms, then helped connect that model to the interactive plot.\nI also worked on the moments between experiments. When someone clears the scene and starts a new compound, the old property information needs to leave with the old model.",
+      result: "The resulting application combines a molecule editor, an interactive Plotly scene and compound information in one learning environment. A student can build a structure and return to the same workspace to try a different one.",
+      lesson: "This project gave me a practical way to explain graph traversal. A neighbour list becomes a much more interesting idea when you can point to the bonds it represents.",
+      next: "I’d add guided comparisons between molecules with similar formulas and different shapes, with reference bond angles so students could check the model against known structures."
     }
   },
   {
@@ -504,8 +496,8 @@ export const projects = [
   {
     slug: "ai-study-mate",
     title: "AI Study Mate",
-    headline: "A companion for focused study.",
-    summary: "A learning application combining AI explanations, study resources, a chatbot, and planning tools.",
+    headline: "Turning a question into a study session",
+    summary: "AI Study Mate brings topic discovery, explanations, reference material and lesson planning into a workspace students can return to.",
     role: "Frontend contributor",
     category: "Learning application",
     year: "2024",
@@ -523,21 +515,21 @@ export const projects = [
       repository: "https://github.com/Thanus-Kumaar/AI-Study-Mate"
     },
     caseStudy: {
-      situation: "A student exploring a subject moves between a topic list, an explanation and follow-up questions. The interface needs to carry the selected topic across those interactions.",
+      situation: "A student looking up one unfamiliar concept can quickly end up with a dozen tabs. One explains the concept, another introduces a prerequisite and a third might be useful before an exam. We wanted to help a student turn those detours into a lesson they could actually revisit.",
       sections: [
         {
-          title: "Give the workspace its own route",
-          body: "I wired the landing page and study application to separate routes and registered the chat, timer, quiz and panel components. The workspace could compose those tools while the landing page introduced the application."
+          title: "Finding a starting point",
+          body: "The workspace organizes a subject into topics and subtopics. A learner can choose a starting point, explore an explanation and follow a suggested prerequisite if the material assumes something unfamiliar. Reference links give them a way to check a claim or read a different account.\nThe topic list stays useful throughout this process. It gives the learner a way back to the original question after following an interesting tangent."
         },
         {
-          title: "Trace one topic selection",
-          body: "I extracted a Topic component and rendered one instance per entry. Each receives a topic as a prop and emits a selection event. The list forwards that selection to the application, so the individual item can remain independent of the panel displaying the explanation."
+          title: "Building something to return to",
+          body: "Students can group topics into a lesson, return through their history or download a PDF for later revision. The chat, quiz and focus timer support different parts of a session. A learner reading an explanation can pause to ask a question or try recalling what they have just read."
         }
       ],
-      task: "I contributed to the Vue frontend, working on navigation, the topic list and communication between the list and its parent view.",
-      result: "The study interface gained a reusable topic list and a clear path for a selection to reach the wider workspace. The team integrated study resources and AI assistance around that interface.",
-      lesson: "Tracing a click through Vue helped me decide which component should own the selected topic and which should only display it.",
-      next: "Keep the selected topic in the route. Test changing topics while a previous explanation is still loading."
+      task: "I worked on the Vue frontend, especially the transition from the landing page into the study workspace and the interaction between topic navigation and the main panel. I separated the individual topic controls from the wider lesson view so a student’s selection could guide what the workspace displayed.",
+      result: "The team built a study application where an initial question can grow into an organized lesson with explanations and supplementary resources. The saved lesson gives students something they can take away from the session.",
+      lesson: "The most interesting design question was how someone would find their way back after exploring a prerequisite. A useful explanation can still interrupt a learner if it makes them lose their place.",
+      next: "I’d add a visible trail of visited topics and let students mark the sources they relied on when saving a lesson."
     }
   },
   {
