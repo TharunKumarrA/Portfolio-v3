@@ -137,13 +137,36 @@ export const projects = [
       repository: "https://github.com/ananthakrishna7/dl-raga-classifier"
     },
     caseStudy: {
-      situation: "An audio-classification application using a hybrid CNN-LSTM model to identify Indian classical ragas.",
-      task: "Contribute to the project through project contributor work.",
-      actions: [
-        "An audio-classification application using a hybrid CNN-LSTM model to identify Indian classical ragas."
+      situation: "A predicted raga tells a listener what the model chose. It leaves two questions open. Which ragas does the classifier struggle with, and how well did training transfer to unseen examples?",
+      task: "I worked on the Streamlit application for our team’s CNN-LSTM audio classifier. I focused on making the evaluation results understandable to people who had never run the training code.",
+      flow: [
+        "Audio sample",
+        "Prediction",
+        "Category metrics",
+        "Learning curves"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Look beyond average accuracy",
+          body: "I worked on the home and metrics screens, including a table and a bar chart for category performance. The chart reveals differences between classes at a glance. The table lets a reader check exact values without estimating the height of a bar.",
+          source: "https://github.com/ananthakrishna7/dl-raga-classifier/commit/9ac71bef7cf7f0e2cd24e78006ca1f48797dab6e"
+        },
+        {
+          title: "Inspect the training run by epoch",
+          body: "I added interactive Plotly curves for training and validation history. If training accuracy rises while validation loss climbs, a reader can inspect where the curves diverge. I also summarized the change in validation loss over the final five epochs to show how the run ended.",
+          source: "https://github.com/ananthakrishna7/dl-raga-classifier/commit/1aa7d980847d6af9a294bb8006bbf105c2b565d4"
+        },
+        {
+          title: "Separate training from inference",
+          body: "I expanded the instructions with commands for training, launching Streamlit and predicting a raga from a file. Someone with a trained model can try a recording without repeating the training run.",
+          source: "https://github.com/ananthakrishna7/dl-raga-classifier/commit/0fd8a379efb93d5e3a561111406b7593bb7ad7c1"
+        }
+      ],
+      result: "The application connects individual predictions with evidence about the classifier’s performance across categories and over time.",
+      lesson: "Learning curves can suggest overfitting. They leave open the question of how well the model handles a new artist or recording environment.",
+      considerations: [
+        "Evaluate recordings split by performer and display sample counts beside each raga’s score."
+      ]
     }
   },
   {
@@ -221,17 +244,35 @@ export const projects = [
       live: "https://amritotsavam.cb.amrita.edu/"
     },
     caseStudy: {
-      situation: "Amrita’s annual cultural festival needed a website for participants and practical tools for its organizers.",
-      task: "Lead development of the festival website and support its registration and administrative workflows.",
-      actions: [
-        "Built the site with Next.js, Tailwind CSS, and Node.js.",
-        "Developed registration workflows and an internal administrative dashboard.",
-        "Created responsive interfaces for participants and festival organizers."
+      situation: "A participant checking a festival schedule needs the venue and time at a glance. After paying, that same person needs to know whether the registration went through. Both tasks are easy to interrupt on a phone.",
+      task: "I led development of the festival site and worked on event cards, shared request handling and payment verification.",
+      flow: [
+        "Event card",
+        "Registration",
+        "Payment",
+        "Verification"
       ],
-      result: "Delivered the official Amritotsavam 2025 website with participant registration and organizer tools.",
+      decisions: [
+        {
+          title: "Design for long venue names",
+          body: "Date, venue and time shared one row with icons. A long name could push the time out of view. I regrouped each label with its icon and changed how the row wraps so that narrow screens could accommodate real event details.",
+          source: "https://github.com/TharunKumarrA/Amritotsavam_Frontend_2025/commit/4f649f31edcbc054bb7d374ddfed6879509da8eb"
+        },
+        {
+          title: "Return to the right transaction",
+          body: "Several registration paths built their own verification links. I corrected the destination in each path and included the transaction ID returned by the service. The verification page could then look up the specific attempt when a participant returned from payment.",
+          source: "https://github.com/TharunKumarrA/Amritotsavam_Frontend_2025/commit/27d681eff9a416e837f0b850a339f42d1e3760b4"
+        },
+        {
+          title: "Keep the HTTP status",
+          body: "A parsed JSON body alone left callers guessing how a request ended. I changed the shared helper to retain status codes on successful and failed responses and provide a fallback for unexpected errors. The notifications screen could use that same response format.",
+          source: "https://github.com/TharunKumarrA/Amritotsavam_Frontend_2025/commit/5f99ad9be38ad544ed4c12b93905339b570f8962"
+        }
+      ],
+      result: "Participants could move from a schedule entry to a transaction-specific verification page. Organizers also had an internal dashboard for festival operations.",
+      lesson: "I learned to follow a payment all the way back from the provider. A redirect tells us where the browser landed. Settlement still needs verification.",
       considerations: [
-        "A public event page and an internal dashboard have different information priorities.",
-        "Registration clarity and maintainable content are central to a time-sensitive event platform."
+        "Build verification URLs in one place and test delayed confirmations, repeated callbacks and reopened links."
       ]
     }
   },
@@ -291,13 +332,31 @@ export const projects = [
       repository: "https://github.com/Project-Mediclined"
     },
     caseStudy: {
-      situation: "A hackathon prototype exploring doctor availability, pharmacy workflows, and medical records in a university setting.",
-      task: "Contribute to the project through team contributor work.",
-      actions: [
-        "A hackathon prototype exploring doctor availability, pharmacy workflows, and medical records in a university setting."
+      situation: "Our university healthcare hackathon prototype brought reception and pharmacy tasks together. A receptionist needed to manage a queue while pharmacy staff needed to distinguish medicines with similar names and different strengths.",
+      task: "I contributed to the Next.js frontend, working on medicine search, cart selection and the reception queue.",
+      flow: [
+        "Search term",
+        "Medicine options",
+        "Strength and form",
+        "Cart selection"
       ],
-      result: "A working prototype was developed during the hackathon; the team reached the top 10.",
-      considerations: []
+      decisions: [
+        {
+          title: "Separate typing from selection",
+          body: "I built an autocomplete component that requests strengths and forms alongside medicine names. It holds the query and results locally, passes a selection to its parent through a callback and clears the search for the next item. This keeps a partial name from becoming a cart entry.",
+          source: "https://github.com/Project-Mediclined/Mediclined-Frontend/commit/eba229b26899a2354e10488f23ef0d985d52cbb4"
+        },
+        {
+          title: "Identify the right queue entry",
+          body: "The patient card and the removal handler disagreed on how to identify a queue entry. I changed the callback to pass the email used by the prototype and kept a confirmation before removal. I also separated the form errors so editing a roll number cleared the relevant message.",
+          source: "https://github.com/Project-Mediclined/Mediclined-Frontend/commit/4395b093967ad2c6e2a4fd97e24481dcb934fd3a"
+        }
+      ],
+      result: "We demonstrated a medicine search and selection flow alongside a reception queue that was still under development.",
+      lesson: "I learned how easily two components can agree on an action and disagree on the record it applies to. That distinction matters particularly in a clinical setting.",
+      considerations: [
+        "Use opaque visit IDs, remove patient data from logs and test access controls with synthetic records before any real deployment."
+      ]
     }
   },
   {
@@ -322,13 +381,31 @@ export const projects = [
       repository: "https://github.com/anokha-24/anokha_web"
     },
     caseStudy: {
-      situation: "An event-registration website built collaboratively for Amrita’s national technical festival.",
-      task: "Build the application as a event platform project.",
-      actions: [
-        "An event-registration website built collaboratively for Amrita’s national technical festival."
+      situation: "A festival registration button can start several journeys. An individual may be ready to pay while a group still needs to supply member details. The interface has to explain what the next click will do.",
+      task: "I worked on the Next.js frontend for Anokha 2024, including group registration, member validation and the handoff to PayU.",
+      flow: [
+        "Event selection",
+        "Registration type",
+        "Member details",
+        "Payment confirmation"
       ],
-      result: "The implementation is available in the linked repository.",
-      considerations: []
+      decisions: [
+        {
+          title: "Follow the group path separately",
+          body: "I updated the event flow to account for the group flag and worked on the Lumiere page. In the payment path the interface asks the participant to confirm before requesting the PayU form. This gives someone a chance to review their details before leaving the festival site.",
+          source: "https://github.com/anokha-24/anokha_web/commit/e00da66a09599761b78d779bd92dd9cdfa044735"
+        },
+        {
+          title: "Explain the redirect",
+          body: "I introduced a dialog explaining that payment continues on another site. The same change revisited a member-role check that only accepted letters and spaces. A role containing punctuation is a good example of meaningful input that could fail that rule.",
+          source: "https://github.com/anokha-24/anokha_web/commit/f553e642fb346c51e527898e8050666d41b1fb43"
+        }
+      ],
+      result: "Participants gained an explicit decision before leaving for payment. The registration flow could distinguish group entries from individual ones.",
+      lesson: "Working on the handoff showed me when a confirmation earns its place. Here it tells people that the next screen belongs to a different service.",
+      considerations: [
+        "Test cancellation and retry for individual and team entries, including whether the intended event is preserved on return."
+      ]
     }
   },
   {
@@ -505,13 +582,31 @@ export const projects = [
       repository: "https://github.com/Thanus-Kumaar/AI-Study-Mate"
     },
     caseStudy: {
-      situation: "A learning application combining AI explanations, study resources, a chatbot, and planning tools.",
-      task: "Contribute to the project through frontend contributor work.",
-      actions: [
-        "A learning application combining AI explanations, study resources, a chatbot, and planning tools."
+      situation: "A student exploring a subject moves between a topic list, an explanation and follow-up questions. The interface needs to carry the selected topic across those interactions.",
+      task: "I contributed to the Vue frontend, working on navigation, the topic list and communication between the list and its parent view.",
+      flow: [
+        "Study workspace",
+        "Topic list",
+        "Selection event",
+        "Parent view"
       ],
-      result: "The application is no longer actively maintained; the repository preserves the implementation.",
-      considerations: []
+      decisions: [
+        {
+          title: "Give the workspace its own route",
+          body: "I wired the landing page and study application to separate routes and registered the chat, timer, quiz and panel components. The workspace could compose those tools while the landing page introduced the application.",
+          source: "https://github.com/Thanus-Kumaar/AI-Study-Mate/commit/cbcb32177e8a31b4732c065542a9a735da3984e3"
+        },
+        {
+          title: "Trace one topic selection",
+          body: "I extracted a Topic component and rendered one instance per entry. Each receives a topic as a prop and emits a selection event. The list forwards that selection to the application, so the individual item can remain independent of the panel displaying the explanation.",
+          source: "https://github.com/Thanus-Kumaar/AI-Study-Mate/commit/912709f8020999cdd1f9af8f75ac139c886b874d"
+        }
+      ],
+      result: "The study interface gained a reusable topic list and a clear path for a selection to reach the wider workspace. The team integrated study resources and AI assistance around that interface.",
+      lesson: "Tracing a click through Vue helped me decide which component should own the selected topic and which should only display it.",
+      considerations: [
+        "Keep the selected topic in the route. Test changing topics while a previous explanation is still loading."
+      ]
     }
   },
   {
