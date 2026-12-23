@@ -64,7 +64,7 @@ export const projects = [
     proof: "Designed the homepage narrative and coordinated a 14-member team.",
     image: {
       src: "/projects/pragati-2025.webp",
-      alt: "Pragati ’25 application interface"
+      alt: "Pragati’s opening scene with a sunlit colonnade, statues and a gold registration button"
     },
     links: {
       repository: "https://github.com/Pragati-2025/pragati-web",
@@ -75,7 +75,7 @@ export const projects = [
       sections: [
         {
           title: "A story told through scrolling",
-          body: "We opened with the festival identity, then introduced Pragati and the school behind it. A recap of the previous edition gave the invitation some substance. Visitors could see what earlier participants had experienced before deciding where they might fit in.\nOn larger screens, the copy moved through a series of short passages while the accompanying photographs changed alongside it. The timing mattered. A photograph of the campus belongs with the introduction to the school. A photograph from the previous festival means more once you know what the teams were competing for. Further down, the animated sequences and film gallery let the images carry more of the story."
+          body: "The first screen put visitors in a sunlit hall lined with statues. The columns drew the eye towards the centre, where the festival’s theme sat beneath its name. “Where ancient wisdom meets modern innovation” was an invitation to bring the spirit of an ancient competition into a modern business school. We kept the registration button in that same opening scene for visitors who already knew why they were there.\nAs the page unfolded, we introduced the school behind the festival. A recap of the previous edition gave the invitation some substance. Visitors could see what earlier participants had experienced before deciding where they might fit in.\nOn larger screens, the copy moved through a series of short passages while the accompanying photographs changed alongside it. The timing mattered. A photograph of the campus belongs with the introduction to the school. A photograph from the previous festival means more once you know what the teams were competing for. Further down, the animated sequences and film gallery let the images carry more of the story."
         },
         {
           title: "When a visitor becomes a participant",

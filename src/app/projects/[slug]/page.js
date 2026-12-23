@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }) {
               <a key={title} href={`#chapter-${index + 1}`}>{title}</a>
             ))}
             <a href="#responsibility">My contribution</a>
-            <a href="#outcome">What we built</a>
+            <a href="#outcome">The outcome</a>
             <a href="#reflection">Looking back</a>
           </nav>
         </aside>
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }) {
             {study.task.split("\n").map(text => <p key={text}>{text}</p>)}
           </section>
           <section id="outcome">
-            <h2>What we built</h2>
+            <h2>The outcome</h2>
             <p>{study.result}</p>
           </section>
           <section id="reflection">

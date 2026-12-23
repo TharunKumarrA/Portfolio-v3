@@ -57,8 +57,10 @@ export const experiences = [
     endDate: null,
     category: "leadership",
     summary:
-      "Led festival platform development and established shared frontend patterns across the team.",
-    contributions: [],
+      "Led festival platform development across registration, payments, administration and support.",
+    contributions: [
+      "Established shared frontend patterns through reusable components and working examples for contributors.",
+    ],
   },
   {
     id: "amritotsavam",
