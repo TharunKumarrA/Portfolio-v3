@@ -38,3 +38,16 @@ test("route metadata preserves a meaningful title and description", () => {
   assert.equal(m.title, "Work");
   assert.equal(m.description, "Selected projects");
 });
+test("every case study explains its workflow and links distinct decisions to commits", () => {
+  for (const { slug, caseStudy: study } of projects) {
+    assert.ok(study.flow.length >= 3 && study.decisions.length >= 2, slug);
+    assert.ok(study.lesson.trim() && study.considerations.length, slug);
+    const sources = new Set();
+    for (const { title, body, source } of study.decisions) {
+      assert.ok(title.trim() && body.trim(), slug);
+      assert.match(source, /^https:\/\/github\.com\/[^/]+\/[^/]+\/commit\/[a-f0-9]{40}$/, slug);
+      sources.add(source);
+    }
+    assert.equal(sources.size, study.decisions.length, slug);
+  }
+});

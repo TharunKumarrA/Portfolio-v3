@@ -436,7 +436,7 @@ export const projects = [
     year: "2024",
     technologies: [
       "React",
-      "PlotlyJS",
+      "Plotly.js",
       "Gemini API",
       "MUI"
     ],
@@ -696,7 +696,7 @@ export const projects = [
     year: "2024",
     technologies: [
       "Vue.js",
-      "MySQL",
+      "PostgreSQL",
       "Node.js"
     ],
     featuredOrder: null,

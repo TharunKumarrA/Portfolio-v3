@@ -7,9 +7,7 @@ import { TagList } from "@/components/ui/TagList";
 import { projects } from "@/content/projects";
 import { getProject } from "@/features/projects/selectors";
 import { pageMetadata } from "@/lib/site";
-
 export const dynamicParams = false;
-
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
@@ -25,7 +23,6 @@ export default async function ProjectPage({ params }) {
   const p = getProject(slug);
   if (!p) notFound();
   const study = p.caseStudy;
-  const hasDetailedCaseStudy = Boolean(study.decisions || p.proof || study.considerations.length > 0);
   const next =
     projects[
       (projects.findIndex((x) => x.slug === slug) + 1) % projects.length
@@ -75,7 +72,7 @@ export default async function ProjectPage({ params }) {
         </div>
       )}
       <div className="case-layout">
-        {hasDetailedCaseStudy && <aside className="case-aside">
+        <aside className="case-aside">
           <p className="case-nav-title">In this project</p>
           <nav aria-label="Case study sections">
             <a href="#context">The context</a>
@@ -84,23 +81,18 @@ export default async function ProjectPage({ params }) {
             <a href="#outcome">The outcome</a>
             {study.considerations.length > 0 && <a href="#considerations">What I’d improve</a>}
           </nav>
-        </aside>}
+        </aside>
         <div className="case-body">
-          {!hasDetailedCaseStudy && <section aria-labelledby="project-overview">
-            <h2 id="project-overview">Project overview</h2>
-            <p>This archive entry records my role, the technology used, and the available public evidence. It is not presented as a full case study.</p>
-          </section>}
           <section id="context">
             <h2>The context</h2>
             <p>{study.situation}</p>
           </section>
-          {hasDetailedCaseStudy && <section id="responsibility">
+          <section id="responsibility">
             <h2>My responsibility</h2>
             <p>{study.task}</p>
-          </section>}
-          {hasDetailedCaseStudy && <section id="implementation">
+          </section>
+          <section id="implementation">
             <h2>Engineering decisions</h2>
-            {study.decisions ? <>
               <ol className="case-flow" aria-label="How it works">
                 {study.flow.map(step => <li key={step}>{step}</li>)}
               </ol>
@@ -113,10 +105,9 @@ export default async function ProjectPage({ params }) {
                   </a>
                 </div>
               ))}
-            </> : <ul>{study.actions.map(a => <li key={a}>{a}</li>)}</ul>}
-          </section>}
+          </section>
           <section id="outcome">
-            <h2>{hasDetailedCaseStudy ? "The outcome" : "Available evidence"}</h2>
+            <h2>The outcome</h2>
             <p>{study.result}</p>
             {study.lesson && <p className="case-lesson">{study.lesson}</p>}
             <div className="case-actions">
@@ -141,7 +132,7 @@ export default async function ProjectPage({ params }) {
               )}
             </div>
           </section>
-          {hasDetailedCaseStudy && study.considerations.length > 0 && (
+          {study.considerations.length > 0 && (
             <section id="considerations">
               <h2>What I’d improve</h2>
               <ul>
