@@ -75,41 +75,38 @@ export default async function ProjectPage({ params }) {
         <aside className="case-aside">
           <p className="case-nav-title">In this project</p>
           <nav aria-label="Case study sections">
-            <a href="#context">The context</a>
-            <a href="#responsibility">My responsibility</a>
-            <a href="#implementation">Engineering decisions</a>
-            <a href="#outcome">The outcome</a>
-            {study.considerations.length > 0 && <a href="#considerations">What I’d improve</a>}
+            <a href="#context">The project</a>
+            {study.sections.map(({ title }, index) => (
+              <a key={title} href={`#chapter-${index + 1}`}>{title}</a>
+            ))}
+            <a href="#responsibility">My contribution</a>
+            <a href="#outcome">What we built</a>
+            <a href="#reflection">Looking back</a>
           </nav>
         </aside>
         <div className="case-body">
           <section id="context">
-            <h2>The context</h2>
+            <h2>{p.headline}</h2>
             <p>{study.situation}</p>
           </section>
+          {study.sections.map(({ title, body }, index) => (
+            <section key={title} id={`chapter-${index + 1}`}>
+              <h2>{title}</h2>
+              {body.split("\n").map(text => <p key={text}>{text}</p>)}
+            </section>
+          ))}
           <section id="responsibility">
-            <h2>My responsibility</h2>
-            <p>{study.task}</p>
-          </section>
-          <section id="implementation">
-            <h2>Engineering decisions</h2>
-              <ol className="case-flow" aria-label="How it works">
-                {study.flow.map(step => <li key={step}>{step}</li>)}
-              </ol>
-              {study.decisions.map(({ title, body, source }) => (
-                <div className="case-decision" key={title}>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                  <a className="text-link" href={source} aria-label={`View commit for ${title}`}>
-                    View commit <FiArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-              ))}
+            <h2>My contribution</h2>
+            {study.task.split("\n").map(text => <p key={text}>{text}</p>)}
           </section>
           <section id="outcome">
-            <h2>The outcome</h2>
+            <h2>What we built</h2>
             <p>{study.result}</p>
-            {study.lesson && <p className="case-lesson">{study.lesson}</p>}
+          </section>
+          <section id="reflection">
+            <h2>Looking back</h2>
+            <p>{study.lesson}</p>
+            <p>{study.next}</p>
             <div className="case-actions">
               {p.links.repository && (
                 <a
@@ -132,16 +129,6 @@ export default async function ProjectPage({ params }) {
               )}
             </div>
           </section>
-          {study.considerations.length > 0 && (
-            <section id="considerations">
-              <h2>What I’d improve</h2>
-              <ul>
-                {study.considerations.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       </div>
       <div className="case-next">
