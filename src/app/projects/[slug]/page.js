@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }) {
   const p = getProject(slug);
   if (!p) notFound();
   const study = p.caseStudy;
-  const hasDetailedCaseStudy = Boolean(p.proof || study.considerations.length > 0);
+  const hasDetailedCaseStudy = Boolean(study.decisions || p.proof || study.considerations.length > 0);
   const next =
     projects[
       (projects.findIndex((x) => x.slug === slug) + 1) % projects.length
@@ -80,9 +80,9 @@ export default async function ProjectPage({ params }) {
           <nav aria-label="Case study sections">
             <a href="#context">The context</a>
             <a href="#responsibility">My responsibility</a>
-            <a href="#implementation">The implementation</a>
+            <a href="#implementation">Engineering decisions</a>
             <a href="#outcome">The outcome</a>
-            {study.considerations.length > 0 && <a href="#considerations">Engineering considerations</a>}
+            {study.considerations.length > 0 && <a href="#considerations">What I’d improve</a>}
           </nav>
         </aside>}
         <div className="case-body">
@@ -99,16 +99,26 @@ export default async function ProjectPage({ params }) {
             <p>{study.task}</p>
           </section>}
           {hasDetailedCaseStudy && <section id="implementation">
-            <h2>The implementation</h2>
-            <ul>
-              {study.actions.map((a) => (
-                <li key={a}>{a}</li>
+            <h2>Engineering decisions</h2>
+            {study.decisions ? <>
+              <ol className="case-flow" aria-label="How it works">
+                {study.flow.map(step => <li key={step}>{step}</li>)}
+              </ol>
+              {study.decisions.map(({ title, body, source }) => (
+                <div className="case-decision" key={title}>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                  <a className="text-link" href={source} aria-label={`View commit for ${title}`}>
+                    View commit <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                </div>
               ))}
-            </ul>
+            </> : <ul>{study.actions.map(a => <li key={a}>{a}</li>)}</ul>}
           </section>}
           <section id="outcome">
             <h2>{hasDetailedCaseStudy ? "The outcome" : "Available evidence"}</h2>
             <p>{study.result}</p>
+            {study.lesson && <p className="case-lesson">{study.lesson}</p>}
             <div className="case-actions">
               {p.links.repository && (
                 <a
@@ -133,7 +143,7 @@ export default async function ProjectPage({ params }) {
           </section>
           {hasDetailedCaseStudy && study.considerations.length > 0 && (
             <section id="considerations">
-              <h2>Engineering considerations</h2>
+              <h2>What I’d improve</h2>
               <ul>
                 {study.considerations.map((c) => (
                   <li key={c}>{c}</li>

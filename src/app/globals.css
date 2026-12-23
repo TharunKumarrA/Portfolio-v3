@@ -1442,3 +1442,23 @@ a:hover { color: var(--accent); }
   .hero-font-switch__regular { display: none; }
   .hero-font-switch__pixel { opacity: 1; }
 }
+
+.case-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+  font-size: .92rem;
+}
+.case-body .case-flow li { margin: 0; }
+.case-flow li + li::before { content: "→"; margin-right: .65rem; color: var(--accent); }
+.case-decision { margin-top: 2rem; }
+.case-decision h3 { font-size: 1.24rem; margin-bottom: .55rem; }
+.case-decision .text-link { margin-top: .65rem; font-size: .9rem; }
+.case-lesson { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+@media (max-width: 600px) {
+  .case-flow { flex-direction: column; }
+  .case-flow li + li::before { content: "↓"; }
+}
